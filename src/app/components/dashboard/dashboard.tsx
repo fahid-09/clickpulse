@@ -74,9 +74,10 @@ const Dashboard = () => {
     }, []);
 
     const clearResults = () => {
-    localStorage.removeItem("results");
+    localStorage.removeItem("lastResults");
     setResults([]);
 };
+   
 
     const startTest = () => {
 

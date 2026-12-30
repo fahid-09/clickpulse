@@ -1,25 +1,66 @@
-.info{
-display: flex;
-    flex: 1;
+
+.info {
+    display: flex;
     gap: 12px;
     margin-top: 18px;
+    width: 100%;
 }
-.tile{
-    border-radius: 15px;
-    padding: 18px;
-    background: var(--card-bg);
-    border: 1px solid #dfe4ef;
+
+.tile {
+    flex: 1;
+    min-width: 0;
     border-radius: 20px;
     padding: 22px;
+    background: var(--card-bg);
+    color: var(--foreground);
+    border: 1px solid var(--border-color);
     box-shadow: 0 8px 25px #26385a08;
 }
+
 .tile h2 {
     font-size: 19px;
     margin: 0 0 12px;
+    color: var(--foreground);
 }
 
 .tile p {
     color: var(--foreground);
     margin: 0;
     font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .tile {
+        padding: 18px;
+    }
+
+    .tile h2 {
+        font-size: 18px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .info {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .tile {
+        padding: 17px;
+        border-radius: 15px;
+    }
+
+    .tile h2 {
+        font-size: 17px;
+        margin-bottom: 9px;
+    }
+
+    .tile p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
 }

@@ -1,3 +1,4 @@
+
 import ClearButton from "../clearbtn/clearbtn";
 import styles from "./result.module.css";
 
@@ -8,23 +9,19 @@ type TestResult = {
     date: string;
 };
 
-
-
 type ResultHistoryProps = {
     results: TestResult[];
     onClear: () => void;
 };
 
 const ResultHistory = ({ results, onClear }: ResultHistoryProps) => {
-    console.log(results)
     return (
         <section className={styles.history}>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <h3>Last 10 Results</h3>
-                <ClearButton onClear={onClear}/>
-                
-            </div>
 
+            <div className={styles.heading}>
+                <h3>Last 10 Results</h3>
+                <ClearButton onClear={onClear} />
+            </div>
 
             {results.length === 0 ? (
 

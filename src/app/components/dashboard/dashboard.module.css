@@ -1,60 +1,64 @@
-.mainboard{
+
+.mainboard {
     max-width: 850px;
+    width: 100%;
     margin: auto;
     padding: 32px 20px;
-}
-
-.panel{
-    background: var(--card-bg);
-    border: 1px solid #dfe4ef;
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: 0 8px 25px #26385a08;
 }
 
 .panel {
     background: var(--card-bg);
     color: var(--foreground);
     border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 8px 25px #26385a08;
 }
 
-.label{
+.label {
     font-size: 13px;
     font-weight: 650;
     color: var(--foreground);
     margin-bottom: 9px;
 }
 
-.times{
+.times {
     display: flex;
     gap: 8px;
     margin-bottom: 18px;
 }
 
-.time{
+.time {
     flex: 1;
+    min-width: 0;
     background: var(--background);
     font-weight: 600;
-    border: 1px solid #dfe4ef;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
-    padding: 15px 15px;
+    padding: 15px;
     color: var(--foreground);
+    cursor: pointer;
+}
+
+.time:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 .active {
     background: #6b48f5;
-    color: var(--foreground);
+    color: #ffffff;
     border-color: #6b48f5;
 }
 
-.arena{
+.arena {
     position: relative;
     overflow: hidden;
     min-height: 240px;
     width: 100%;
     border: 0;
     border-radius: 15px;
-    color:var(--foreground);
+    color: #ffffff;
     background: #42309a;
     display: flex;
     align-items: center;
@@ -64,9 +68,10 @@
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
+    cursor: pointer;
 }
 
-.mouse{
+.mouse {
     width: 50px;
     height: 50px;
     border-radius: 15px;
@@ -75,28 +80,31 @@
     place-items: center;
 }
 
-.arena strong{
+.arena strong {
     font-size: 26px;
     letter-spacing: -.6px;
 }
 
-.arena small{
-    color: var(--foreground);
+.arena small {
+    color: #ffffff;
     font-size: 13px;
+    text-align: center;
+    padding: 0 10px;
 }
 
-.resultsection{
+.resultsection {
     display: flex;
     gap: 10px;
     margin-top: 14px;
 }
 
-.stat{
-    border: 1px solid #dfe4ef;
+.stat {
+    border: 1px solid var(--border-color);
     background: var(--card-bg);
     border-radius: 12px;
     padding: 13px 16px;
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -109,29 +117,10 @@
     font-variant-numeric: tabular-nums;
 }
 
-.stat span{
+.stat span {
     font-size: 13px;
     color: var(--foreground);
 }
-
-.actions{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: 15px;
-}
-.resetbtn{
-    border: 1px solid #dfe4ef;
-    background: var(--card-bg);
-    border-radius: 10px;
-    padding: 9px 15px;
-}
-.actions span{
-font-size: 13px;
-    color: var(--foreground);
-}
-
 
 .actions {
     display: flex;
@@ -147,7 +136,7 @@ font-size: 13px;
     align-items: center;
     gap: 7px;
     padding: 9px 15px;
-    border: 1px solid #dfe4ef;
+    border: 1px solid var(--border-color);
     border-radius: 9px;
     background: var(--card-bg);
     cursor: pointer;
@@ -163,4 +152,108 @@ font-size: 13px;
     color: var(--foreground);
 }
 
+/* Tablet */
+@media (max-width: 768px) {
+    .mainboard {
+        padding: 25px 16px;
+    }
 
+    .panel {
+        padding: 18px;
+    }
+
+    .arena {
+        min-height: 220px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .mainboard {
+        padding: 20px 12px;
+    }
+
+    .panel {
+        padding: 14px;
+        border-radius: 15px;
+    }
+
+    .times {
+        gap: 5px;
+    }
+
+    .time {
+        padding: 12px 5px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+
+    .arena {
+        min-height: 190px;
+        border-radius: 12px;
+    }
+
+    .mouse {
+        width: 44px;
+        height: 44px;
+    }
+
+    .arena strong {
+        font-size: 21px;
+    }
+
+    .arena small {
+        font-size: 12px;
+    }
+
+    .resultsection {
+        gap: 6px;
+    }
+
+    .stat {
+        padding: 12px 5px;
+        border-radius: 9px;
+    }
+
+    .stat b {
+        font-size: 22px;
+        letter-spacing: -0.5px;
+    }
+
+    .stat span {
+        font-size: 11px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .resetbtn {
+        justify-content: center;
+        width: 100%;
+        padding: 11px;
+    }
+
+    .actions span {
+        text-align: center;
+        font-size: 12px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 350px) {
+    .stat b {
+        font-size: 19px;
+    }
+
+    .stat span {
+        font-size: 10px;
+    }
+
+    .time {
+        font-size: 12px;
+        padding: 10px 3px;
+    }
+}
