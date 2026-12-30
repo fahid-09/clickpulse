@@ -1,0 +1,25 @@
+.info{
+display: flex;
+    flex: 1;
+    gap: 12px;
+    margin-top: 18px;
+}
+.tile{
+    border-radius: 15px;
+    padding: 18px;
+    background: var(--card-bg);
+    border: 1px solid #dfe4ef;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 8px 25px #26385a08;
+}
+.tile h2 {
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.tile p {
+    color: var(--foreground);
+    margin: 0;
+    font-size: 14px;
+}
